@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة تقسيم الدخل الشهري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">تخطيط مالي ذكي</div>
+      <h1>حاسبة تقسيم الدخل الشهري</h1>
+      <p class="subtitle">أدخل دخلك الشهري أو أي مبلغ وسيتم إصدار تقرير فوري لتوزيعه بطريقة متوازنة</p>
+    </header>
+
+    <section class="input-card">
+      <label for="incomeInput" class="input-label">أدخل المبلغ الشهري (بالجنيه المصري)</label>
+      <div class="input-row">
+        <div class="input-wrapper">
+          <input
+            type="number"
+            id="incomeInput"
+            placeholder="مثال: 10000"
+            min="1"
+            step="any"
+            inputmode="decimal"
+          />
+          <span class="currency">ج.م</span>
+        </div>
+        <button id="calculateBtn" class="btn-primary">احسب التقرير</button>
+      </div>
+      <div class="quick-amounts">
+        <span>أمثلة سريعة:</span>
+        <button type="button" class="chip" data-amount="5000">5,000</button>
+        <button type="button" class="chip" data-amount="8000">8,000</button>
+        <button type="button" class="chip" data-amount="10000">10,000</button>
+        <button type="button" class="chip" data-amount="15000">15,000</button>
+        <button type="button" class="chip" data-amount="25000">25,000</button>
+      </div>
+      <p id="errorMsg" class="error-msg" role="alert"></p>
+    </section>
+
+    <main id="reportSection" class="report-section hidden">
+      <div class="summary-bar">
+        <div class="summary-item">
+          <span class="summary-label">إجمالي المبلغ</span>
+          <strong id="totalIncomeDisplay" class="summary-value">0 ج.م</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">إجمالي الموزع</span>
+          <strong id="totalAllocatedDisplay" class="summary-value">0 ج.م</strong>
+        </div>
+        <div class="summary-item highlight-surplus hidden" id="surplusBox">
+          <span class="summary-label">فائض بعد سقف المصاريف</span>
+          <strong id="surplusDisplay" class="summary-value">0 ج.م</strong>
+        </div>
+      </div>
+
+      <div id="surplusNote" class="note-box hidden"></div>
+
+      <div class="visual-bar-card">
+        <h2 class="section-title">التوزيع النسبي للمبلغ</h2>
+        <div id="stackedBar" class="stacked-bar"></div>
+        <div id="barLegend" class="bar-legend"></div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h2 class="section-title">التقرير التفصيلي</h2>
+          <div class="actions">
+            <button id="copyBtn" class="btn-secondary">نسخ التقرير</button>
+            <button id="downloadPdfBtn" class="btn-secondary btn-pdf">تحميل PDF</button>
+            <button id="printBtn" class="btn-secondary">طباعة</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>النسبة / القاعدة</th>
+                <th>المبلغ (ج.م)</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>قاعدة التقسيم: 10% ذهب • 10% طوارئ • 10% على جنب • 30% استثمار في نفسك • 40% مصاريف (بحد أقصى 4,000 ج.م)</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+</body>
+</html>
